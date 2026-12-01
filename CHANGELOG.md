@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.8.1] — 2026-12-01
+
+- Logo personalizado exibido em **círculo** nas fotos, nos vídeos e nas telas do app.
+
 ## [1.8.0] — 2026-12-01
 
 - **Logo personalizado** com liga/desliga nas Configurações: fotos, vídeos e cabeçalhos do app.

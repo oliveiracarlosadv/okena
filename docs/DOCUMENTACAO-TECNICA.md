@@ -1,6 +1,6 @@
 # Documentação técnica — OKENA
 
-Versão 1.8.0 · Single-Page Application em um único `index.html`, sem build e sem dependências além do Tailwind via CDN.
+Versão 1.8.1 · Single-Page Application em um único `index.html`, sem build e sem dependências além do Tailwind via CDN.
 
 ---
 
@@ -56,7 +56,7 @@ Um único objeto `state` no escopo do módulo (IIFE):
 | Chave | Conteúdo |
 |---|---|
 | `okena:perfil` | `{"name": "...", "handle": "...", "photo": "data:image/jpeg;base64,...", "location": "Belém, PA"}` |
-| `okena:logo` | `{"data": "data:image/png;base64,...", "on": true}` (logo personalizado, maior lado 480 px) |
+| `okena:logo` | `{"data": "data:image/png;base64,...", "on": true}` (logo personalizado, maior lado 480 px; exibido em círculo com recorte central) |
 | `okena:prefs` | `{"date": true, "time": true, "align": "justify", "font": "padrao", "format": "story", "mode": "photo", "camBack": "", "camFront": "", "color": "branco", "moodAlign": "left"}` |
 
 Leituras e gravações ficam em `try/catch`. Se o armazenamento falhar (modo privado, cota), o app segue com os

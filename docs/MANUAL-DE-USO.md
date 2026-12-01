@@ -277,7 +277,8 @@ Acesse pela pílula **⚙️ @usuario** na tela inicial ou pelo link **Configura
 - **Trocar foto / Remover:** escolhe outra foto de perfil (galeria ou câmera) ou retira a atual.
 - **Nome completo** e **Nome de usuário:** edite e toque em **Salvar**. Se você veio da pré-visualização, o
   Story é refeito com os dados novos.
-- **Logo personalizado:** toque em **Escolher logo** e selecione uma imagem (PNG transparente fica melhor). A chave
+- **Logo personalizado:** toque em **Escolher logo** e selecione uma imagem, de preferência quadrada: ela aparece em
+  **círculo**, recortada pelo centro. A chave
   **Usar logo personalizado** liga e desliga sem apagar o arquivo; **Remover** apaga. Toque em **Salvar**. Ligado,
   ele substitui o logo da OKENA nas fotos, nos vídeos e nos cabeçalhos do app, com a mesma transparência e sem
   distorcer. O ícone do app instalado na tela de início não muda.
