@@ -73,9 +73,9 @@ você não precisa preencher de novo.
 <img src="screenshots/03-camera-vista.png" width="260" align="right">
 
 1. Toque em **Abrir a janela**.
-2. Na primeira vez, o navegador pergunta se a OKENA pode usar a câmera. Toque em **Permitir**. O pedido
-   aparece **uma vez só**; ele volta apenas se você limpar os dados do navegador ou revogar a permissão.
-   No iPhone, para o Safari nunca mais perguntar: toque em **aA › Ajustes do Site › Câmera › Permitir**.
+2. Na primeira vez, o navegador pergunta se a OKENA pode usar a câmera. Toque em **Permitir**.
+   No Android e no computador (Chrome), a escolha fica guardada. No iPhone, quem decide é o sistema: veja
+   [por que ele pergunta de novo](#11-solução-de-problemas).
 3. A **câmera traseira** abre em tela cheia. O selo **1/2 · A vista** confirma a etapa.
 4. Enquadre o que você está vendo e toque no **botão branco** central.
 
@@ -277,7 +277,13 @@ Acesse pela pílula **⚙️ @usuario** na tela inicial ou pelo link **Configura
 - **Trocar foto / Remover:** escolhe outra foto de perfil (galeria ou câmera) ou retira a atual.
 - **Nome completo** e **Nome de usuário:** edite e toque em **Salvar**. Se você veio da pré-visualização, o
   Story é refeito com os dados novos.
-- **Redefinir dados deste aparelho:** apaga nome, @ e foto salvos e volta ao cadastro inicial.
+- **Logo personalizado:** toque em **Escolher logo** e selecione uma imagem (PNG transparente fica melhor). A chave
+  **Usar logo personalizado** liga e desliga sem apagar o arquivo; **Remover** apaga. Toque em **Salvar**. Ligado,
+  ele substitui o logo da OKENA nas fotos, nos vídeos e nos cabeçalhos do app, com a mesma transparência e sem
+  distorcer. O ícone do app instalado na tela de início não muda.
+
+  <img src="screenshots/21-logo-personalizado.png" width="260" alt="Logo personalizado">
+- **Redefinir dados deste aparelho:** apaga nome, @, foto, local e logo salvos e volta ao cadastro inicial.
 
 <br clear="right">
 
@@ -320,7 +326,7 @@ e a versão instalada.
 | Mensagem / sintoma | O que fazer |
 |---|---|
 | **Permissão negada** | Toque no cadeado (ou “aA” no Safari) na barra de endereço e permita a câmera. No iPhone: **Ajustes › Safari › Câmera › Permitir** (ou Perguntar). Depois toque em **Tentar novamente**. |
-| O iPhone pede a câmera toda vez que abro o app | É uma regra do Safari para sites. Toque em **aA › Ajustes do Site › Câmera › Permitir** (ou Ajustes › Apps › Safari › Câmera › Permitir). |
+| O iPhone pede a câmera toda vez que abro o app | É um defeito aberto do iOS ([WebKit 280394](https://bugs.webkit.org/show_bug.cgi?id=280394)): o app instalado na tela de início esquece a permissão ao ser fechado, e nenhum site consegue mudar isso. **No Safari** (sem instalar), marque **Ajustes do Site › Câmera › Permitir** na barra de endereço. Em **Ajustes › Apps › Safari › Câmera › Permitir** vale para todos os sites e pode não valer para o app instalado. |
 | **Câmera ocupada** | Feche outros apps ou abas que usam a câmera (chamadas de vídeo, outro app de câmera) e tente de novo. |
 | **Nenhuma câmera encontrada** | O aparelho não tem câmera disponível ou ela está desativada. |
 | **Conexão não segura** | Abra pelo endereço `https://oliveiracarlosadv.github.io/okena/`. |

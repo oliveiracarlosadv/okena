@@ -88,6 +88,8 @@
     .shutter:active { transform: scale(.94); }
     .chip[aria-pressed="true"] { background: var(--amber); color: #111; border-color: var(--amber); }
     .color-btn[aria-pressed="true"] { border-color: var(--amber); box-shadow: 0 0 0 2px var(--amber); }
+    .switch[aria-checked="true"] { background: var(--amber); }
+    .switch[aria-checked="true"] .knob { transform: translateX(1.5rem); }
     .mode-btn { color: rgba(255,255,255,.75); }
     .mode-btn[aria-pressed="true"] { background: #fff; color: #111; }
     #shutterDot { width: 3.6rem; height: 3.6rem; border-radius: 999px; }
@@ -102,7 +104,7 @@
   <section data-screen="setup" class="flex-col px-6 pt-safe pb-safe">
     <form id="profileForm" class="w-full max-w-sm mx-auto my-auto py-8" novalidate>
       <div class="flex items-center gap-3 mb-10">
-        <img src="assets/logo.svg" alt="" class="h-12 w-12 rounded-2xl">
+        <img data-app-logo src="assets/logo.svg" alt="" class="h-12 w-12 rounded-2xl object-contain">
         <div>
           <p class="text-2xl font-extrabold tracking-[0.2em]">OKENA</p>
           <p class="text-sm text-neutral-400">Janela do Mundo Real</p>
@@ -154,6 +156,27 @@
         <span class="mt-1.5 block text-xs text-neutral-500">Até 20 caracteres. Aparece com um pin vermelho no Story. Você digita; o GPS do aparelho não é usado. Dá para trocar também na hora de fotografar.</span>
       </label>
 
+      <div class="mt-6 rounded-2xl bg-neutral-900 border border-neutral-800 p-4">
+        <div class="flex items-center justify-between gap-3">
+          <p id="logoSwitchLabel" class="text-sm font-medium text-neutral-300">Usar logo personalizado</p>
+          <button type="button" id="logoSwitch" role="switch" aria-checked="false" aria-labelledby="logoSwitchLabel" class="switch relative shrink-0 h-8 w-14 rounded-full bg-neutral-700 transition-colors"><span class="knob absolute left-1 top-1 h-6 w-6 rounded-full bg-white transition-transform"></span></button>
+        </div>
+        <div class="mt-3 flex items-center gap-4">
+          <button type="button" id="logoPick" class="relative shrink-0 h-20 w-28 rounded-2xl overflow-hidden bg-neutral-800 border-2 border-dashed border-neutral-700 grid place-items-center text-xs text-neutral-500" aria-label="Escolher logo">
+            <span id="logoPlaceholder">Seu logo</span>
+            <img id="logoPreview" alt="" class="absolute inset-0 h-full w-full object-contain p-2" hidden>
+          </button>
+          <div>
+            <div class="flex gap-3 text-sm">
+              <button type="button" id="logoChoose" class="font-semibold text-amber-300">Escolher logo</button>
+              <button type="button" id="logoRemove" class="text-neutral-400" hidden>Remover</button>
+            </div>
+            <p class="mt-1 text-xs text-neutral-500">Substitui o logo da OKENA nas fotos, nos vídeos e nas telas do app. PNG com fundo transparente fica melhor.</p>
+          </div>
+        </div>
+        <input id="logoInput" type="file" accept="image/*" class="sr-only" tabindex="-1">
+      </div>
+
       <p id="formError" class="mt-4 text-sm text-red-400" hidden></p>
 
       <button type="submit" id="saveProfile" class="mt-8 w-full rounded-2xl bg-white text-black font-semibold py-4 active:scale-[.98] transition">Começar</button>
@@ -166,7 +189,7 @@
   <section data-screen="home" class="flex-col px-6 pt-safe pb-safe">
     <header class="flex items-center justify-between max-w-md w-full mx-auto">
       <div class="flex items-center gap-2.5">
-        <img src="assets/logo.svg" alt="" class="h-9 w-9 rounded-xl">
+        <img data-app-logo src="assets/logo.svg" alt="" class="h-9 w-9 rounded-xl object-contain">
         <span class="text-lg font-extrabold tracking-[0.2em]">OKENA</span>
       </div>
       <button id="homeProfileBtn" class="flex items-center gap-2 rounded-full bg-neutral-900 border border-neutral-800 pl-3 pr-1 py-1" aria-label="Configurações">
@@ -184,7 +207,7 @@
       <div class="relative w-44 aspect-[9/16] rounded-[1.75rem] overflow-hidden border border-neutral-800 shadow-2xl shadow-black"
            style="background: radial-gradient(120% 80% at 30% 20%, #3b4a5e 0%, #1c2430 45%, #0e1116 100%);">
         <div class="absolute inset-x-0 bottom-0 h-1/2" style="background: linear-gradient(180deg, transparent, rgba(255,201,77,.18));"></div>
-        <img src="assets/logo-mark.svg" alt="" class="absolute left-3 top-3.5 h-5 w-5">
+        <img data-app-logo data-default="assets/logo-mark.svg" src="assets/logo-mark.svg" alt="" class="absolute left-3 top-3.5 h-5 w-5 object-contain">
         <div class="absolute right-2.5 top-3.5 w-12 aspect-[3/4] rounded-lg border border-white/90 shadow-lg" style="background: linear-gradient(160deg,#c48b6a,#6b4a3a);"></div>
         <p id="mockHandle" class="absolute right-2.5 top-[5.6rem] max-w-[9rem] truncate text-right text-[8px] font-semibold"></p>
         <div class="absolute left-3 right-3 bottom-12 text-[8px] font-bold leading-tight text-justify" style="color:#FFE14D;-webkit-text-stroke:.6px #000;paint-order:stroke fill">Uma janela para o agora: o que eu vejo e quem está vendo.</div>
@@ -277,7 +300,7 @@
   <section data-screen="preview" class="flex-col pt-safe pb-safe">
     <header class="flex items-center justify-between px-5 max-w-md w-full mx-auto">
       <div class="flex items-center gap-2.5">
-        <img src="assets/logo.svg" alt="" class="h-8 w-8 rounded-xl">
+        <img data-app-logo src="assets/logo.svg" alt="" class="h-8 w-8 rounded-xl object-contain">
         <span class="font-extrabold tracking-[0.2em]">OKENA</span>
       </div>
       <button id="previewProfileBtn" class="text-sm text-neutral-400 underline-offset-4 hover:underline">Configurações</button>
@@ -538,7 +561,7 @@
 (() => {
   'use strict';
 
-  const VERSION = '1.7.0';
+  const VERSION = '1.8.0';
   const KEY_PROFILE = 'okena:perfil';
   const KEY_PREFS = 'okena:prefs';
   const W = 1080, H = 1920, M = 64;           // canvas do Story e margem
@@ -591,7 +614,7 @@
   const vibrate = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (_) {} };
 
   const state = {
-    screen: null, profile: null, prefs: { date: true, time: true, align: 'justify', font: 'padrao', format: 'story', mode: 'photo', camBack: '', camFront: '', color: 'branco', moodAlign: 'left' }, mode: 'photo', clip: null, videoOut: null, overlay: null, recorder: null,
+    screen: null, profile: null, prefs: { date: true, time: true, align: 'justify', font: 'padrao', format: 'story', mode: 'photo', camBack: '', camFront: '', color: 'branco', moodAlign: 'left' }, mode: 'photo', logo: { data: '', on: false }, logoImg: null, clip: null, videoOut: null, overlay: null, recorder: null,
     stream: null, flow: 0, step: 0,
     back: null, front: null, capturedAt: null,
     blob: null, url: null, fileName: 'okena.png',
@@ -679,7 +702,62 @@
     } finally { URL.revokeObjectURL(url); }
   });
 
+  /* ---------------- logo personalizado (liga/desliga) ---------------- */
+  const KEY_LOGO = 'okena:logo'; // { data: PNG em data URL, on: boolean }
+  function readLogo() {
+    const l = readJSON(KEY_LOGO);
+    return l && typeof l.data === 'string' && l.data.startsWith('data:image/') ? { data: l.data, on: l.on === true } : { data: '', on: false };
+  }
+  // aplica o logo salvo às telas e prepara a imagem usada no canvas
+  async function applyLogo() {
+    const l = state.logo, active = l.on && l.data;
+    state.logoImg = null;
+    document.querySelectorAll('[data-app-logo]').forEach((i) => { i.src = active ? l.data : i.dataset.default || 'assets/logo.svg'; });
+    if (!active) return;
+    try { const img = await loadImage(l.data); if (state.logo === l) state.logoImg = img; } catch (_) {}
+  }
+  function updateLogoUI() {
+    const d = state.draftLogo;
+    $('logoSwitch').setAttribute('aria-checked', String(d.on));
+    $('logoPreview').hidden = !d.data;
+    $('logoPlaceholder').hidden = !!d.data;
+    $('logoRemove').hidden = !d.data;
+    $('logoChoose').textContent = d.data ? 'Trocar logo' : 'Escolher logo';
+    if (d.data) $('logoPreview').src = d.data; else $('logoPreview').removeAttribute('src');
+  }
+  const pickLogo = () => $('logoInput').click();
+  $('logoPick').addEventListener('click', pickLogo);
+  $('logoChoose').addEventListener('click', pickLogo);
+  $('logoRemove').addEventListener('click', () => { state.draftLogo = { data: '', on: false }; updateLogoUI(); });
+  $('logoSwitch').addEventListener('click', () => {
+    if (!state.draftLogo.data) { pickLogo(); return; } // sem logo ainda: abre a escolha do arquivo
+    state.draftLogo = { ...state.draftLogo, on: !state.draftLogo.on };
+    updateLogoUI();
+  });
+  $('logoInput').addEventListener('change', async (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await loadImage(url);
+      // mantém proporção e transparência; maior lado 480 px
+      const iw = img.naturalWidth || 480, ih = img.naturalHeight || 480, k = Math.min(1, 480 / Math.max(iw, ih));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(iw * k)); c.height = Math.max(1, Math.round(ih * k));
+      const x = c.getContext('2d');
+      x.imageSmoothingQuality = 'high';
+      x.drawImage(img, 0, 0, c.width, c.height);
+      state.draftLogo = { data: c.toDataURL('image/png'), on: true };
+      updateLogoUI();
+    } catch (_) {
+      toast('Não foi possível ler essa imagem');
+    } finally { URL.revokeObjectURL(url); }
+  });
+
   function openSetup(editing, returnTo) {
+    state.draftLogo = { ...state.logo };
+    updateLogoUI();
     state.editing = editing;
     state.returnTo = returnTo || 'home';
     $('setupTitle').textContent = editing ? 'Configurações' : 'Crie seu perfil';
@@ -704,7 +782,10 @@
     if (name.length < 2) { err.textContent = 'Informe seu nome completo.'; err.hidden = false; return; }
     if (!/^[a-z0-9._]{1,30}$/.test(handle)) { err.textContent = 'O @ aceita apenas letras, números, ponto e sublinhado (até 30).'; err.hidden = false; return; }
     state.profile = { name, handle, photo: state.draftPhoto || null, location: normalizeLocation($('inLocation').value) };
-    if (!writeJSON(KEY_PROFILE, state.profile)) toast('Modo privado: o perfil vale só nesta sessão');
+    state.logo = { ...state.draftLogo };
+    const logoSaved = writeJSON(KEY_LOGO, state.logo);
+    await applyLogo();
+    if (!writeJSON(KEY_PROFILE, state.profile) || !logoSaved) toast('Sem espaço ou modo privado: vale só nesta sessão');
     else toast(state.editing ? 'Configurações salvas' : 'Bem-vindo(a) à OKENA');
     renderProfile();
     if (state.returnTo === 'preview' && state.back && state.front) { show('preview'); await render(); }
@@ -714,8 +795,10 @@
   $('inLocation').addEventListener('input', (e) => { $('inLocationCount').textContent = `${e.target.value.length}/20`; });
   $('cancelEdit').addEventListener('click', () => show(state.returnTo === 'preview' && state.back ? 'preview' : 'home'));
   $('resetProfile').addEventListener('click', () => {
-    if (!confirm('Apagar nome e @ salvos neste aparelho?')) return;
-    try { localStorage.removeItem(KEY_PROFILE); } catch (_) {}
+    if (!confirm('Apagar nome, @, fotos, local e logo salvos neste aparelho?')) return;
+    try { localStorage.removeItem(KEY_PROFILE); localStorage.removeItem(KEY_LOGO); } catch (_) {}
+    state.logo = { data: '', on: false };
+    applyLogo();
     state.profile = null;
     toast('Dados redefinidos');
     openSetup(false);
@@ -789,37 +872,36 @@
     $('video').srcObject = null;
   }
 
-  /* Permissão da câmera pedida uma vez só.
-     Ao trocar de câmera (vista → selfie, Foto ↔ Vídeo, outra lente), a câmera nova é aberta ANTES de desligar a
-     anterior: com uma captura ativa o navegador — em especial o Safari do iPhone — não mostra o pedido de novo.
-     Só se o aparelho não conseguir abrir duas câmeras juntas a anterior é desligada primeiro.
-     Depois de liberada, o navegador guarda a permissão para o site; ela só volta a ser pedida se o usuário
-     limpar os dados do navegador (ou revogar nas configurações). */
-  const KEY_CAM = 'okena:camera-ok', KEY_CAM_TIP = 'okena:camera-dica';
-  const camGranted = () => { try { return localStorage.getItem(KEY_CAM) === '1'; } catch (_) { return false; } };
-  function markCameraGranted() {
-    try {
-      const first = localStorage.getItem(KEY_CAM) !== '1';
-      localStorage.setItem(KEY_CAM, '1');
-      if (first && isIOS && localStorage.getItem(KEY_CAM_TIP) !== '1') {
-        localStorage.setItem(KEY_CAM_TIP, '1');
-        setTimeout(() => toast('Dica: para o iPhone não perguntar mais, toque em “aA” › Ajustes do Site › Câmera › Permitir', 8000), 1200);
-      }
-    } catch (_) {}
+  /* Permissão da câmera.
+     Quem guarda (ou não) a permissão entre uma abertura e outra é o sistema. O Chrome guarda. No iPhone, o app
+     instalado na tela de início perde a permissão ao ser fechado (defeito aberto: bugs.webkit.org 280394) e
+     nenhum site consegue contornar isso. O que cabe à OKENA é nunca pedir mais do que o necessário:
+     - a câmera nova abre ANTES de desligar a anterior;
+     - um único pedido por vez (sair e voltar com o aviso na tela não gera outro);
+     - a página não recarrega sozinha (recarregar apaga a permissão da sessão);
+     - microfone negado não é pedido de novo na mesma sessão. */
+  async function cameraState() {
+    try { return (await navigator.permissions.query({ name: 'camera' })).state; } catch (_) { return 'unknown'; }
   }
+  let camPending = false, micDenied = false;
   async function openCamera(facing, withAudio) {
     if (DEMO) { stopStream(); return demoStream(facing === 'user' ? 'front' : 'back'); }
     const prev = state.stream;
     let s;
+    camPending = true;
     try {
-      s = await requestCamera(facing, withAudio);
+      s = await requestCamera(facing, withAudio && !micDenied);
     } catch (e) {
       if (!prev || !['NotReadableError', 'AbortError', 'TrackStartError', 'OverconstrainedError'].includes(e.name)) throw e;
       stopStream(); // aparelho não abre duas câmeras juntas: libera a anterior e tenta de novo
-      s = await requestCamera(facing, withAudio);
-    }
+      s = await requestCamera(facing, withAudio && !micDenied);
+    } finally { camPending = false; }
     if (prev && state.stream === prev) { prev.getTracks().forEach((t) => t.stop()); state.stream = null; }
-    markCameraGranted();
+    if (document.hidden) { // o usuário saiu enquanto o aviso estava aberto: libera e retoma na volta
+      s.getTracks().forEach((t) => t.stop());
+      cancelFlow();
+      state.resumeCamera = true;
+    }
     return s;
   }
   async function requestCamera(facing, withAudio) {
@@ -842,7 +924,9 @@
       }
       if (e.name === 'OverconstrainedError' || e.name === 'ConstraintNotSatisfiedError') return get(true, !!withAudio);
       if (withAudio && (e.name === 'NotAllowedError' || e.name === 'NotFoundError' || e.name === 'NotReadableError')) {
+        if (await cameraState() === 'denied') throw e; // foi a câmera que negaram: não insiste
         const s = await get(video, false); // microfone negado/ausente: grava sem som
+        micDenied = true;
         toast('Sem acesso ao microfone — o vídeo será gravado sem som');
         return s;
       }
@@ -1005,7 +1089,7 @@
     $('comment').value = ''; $('mood').value = ''; updateCount();
     setCamUI('back');
     show('camera');
-    camLoading(true, camGranted() ? 'Abrindo a câmera…' : 'Toque em “Permitir” para liberar a câmera — o pedido aparece só desta vez');
+    camLoading(true);
     try {
       const s = await openCamera('environment', state.mode === 'video');
       if (token !== state.flow) { s.getTracks().forEach((t) => t.stop()); return; }
@@ -1189,6 +1273,16 @@
   }
 
   function drawLogo(x, left, top, size) {
+    // logo personalizado ligado: mesma altura e transparência, sem distorcer (largura até 2,5× a altura)
+    const own = state.logoImg;
+    if (own) {
+      const iw = own.naturalWidth || 1, ih = own.naturalHeight || 1, k = Math.min(size / ih, size * 2.5 / iw);
+      x.save();
+      x.globalAlpha = 0.5;
+      x.drawImage(own, left, top, iw * k, ih * k);
+      x.restore();
+      return;
+    }
     // ícone translúcido (marca d'água): janela (moldura branca) + selfie âmbar, ~50 % de opacidade, sem sombra
     const lw = size * 0.11;
     x.save();
@@ -1813,7 +1907,9 @@
   $('errRetry').addEventListener('click', startFlow);
   $('errBack').addEventListener('click', () => show(state.profile ? 'home' : 'setup'));
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && state.screen === 'camera' && !DEMO) { cancelFlow(); state.resumeCamera = true; return; }
+    if (document.hidden && state.screen === 'camera' && !DEMO) {
+      if (camPending) return; // aviso de permissão aberto: não refaz o pedido
+      cancelFlow(); state.resumeCamera = true; return; }
     // voltou ao app depois de sair no meio da captura: reabre direto na câmera
     if (!document.hidden && state.resumeCamera && state.screen === 'home' && state.profile) { state.resumeCamera = false; startFlow(); }
   });
@@ -1821,8 +1917,7 @@
 
   /* Atualização automática: basta fechar e abrir o app.
      O HTML e os arquivos do app vêm sempre da rede (cache só para uso offline), o service worker é
-     verificado a cada abertura/retorno ao app e, quando uma versão nova assume, a tela recarrega sozinha
-     (se o usuário não estiver no meio de uma captura ou edição). */
+     verificado a cada abertura/retorno. A página nunca recarrega sozinha: isso apagaria a permissão da câmera. */
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
@@ -1830,12 +1925,6 @@
         document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
         window.addEventListener('pageshow', check);
       }).catch(() => {});
-    });
-    let hadController = !!navigator.serviceWorker.controller, reloaded = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!hadController) { hadController = true; return; } // primeira instalação: nada a recarregar
-      if (reloaded) return;
-      if (['home', 'setup', 'error'].includes(state.screen)) { reloaded = true; location.reload(); }
     });
   }
 
@@ -1845,6 +1934,8 @@
   if (prefs && typeof prefs === 'object') state.prefs = { date: prefs.date !== false, time: prefs.time !== false, align: ['justify', 'left', 'center', 'right'].includes(prefs.align) ? prefs.align : 'justify', font: FONTS.some((f) => f.id === prefs.font) ? prefs.font : 'padrao', format: prefs.format === 'feed' ? 'feed' : 'story', mode: prefs.mode === 'video' ? 'video' : 'photo', camBack: typeof prefs.camBack === 'string' ? prefs.camBack : '', camFront: typeof prefs.camFront === 'string' ? prefs.camFront : '', color: COLORS.some((c) => c.id === prefs.color) ? prefs.color : 'branco', moodAlign: ['left', 'center', 'right'].includes(prefs.moodAlign) ? prefs.moodAlign : 'left' };
   buildFontPicker();
   syncChips();
+  state.logo = readLogo();
+  applyLogo();
   state.profile = loadProfile();
   // Depois do primeiro uso (perfil já criado) a OKENA abre direto na câmera. O ✕ leva à tela inicial.
   if (state.profile) { renderProfile(); if (DEMO) show('home'); else startFlow(); } else openSetup(false);

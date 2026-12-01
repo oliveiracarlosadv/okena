@@ -11,6 +11,7 @@ A OKENA foi feita para que **nada saia do seu aparelho** sem a sua ação.
 | Câmera traseira e frontal | Somente na memória do navegador, durante a captura | Tirar a foto da vista e a selfie |
 | Microfone (só no modo Vídeo) | Somente na memória do navegador, durante a gravação | Som do vídeo |
 | Nome completo, nome de usuário, foto de perfil, localização digitada | `localStorage` deste navegador | Saudação e identificação no Story |
+| Logo personalizado (opcional) | `localStorage` deste navegador | Substituir o logo nas imagens e no app |
 | Preferências (data, hora, alinhamento) | `localStorage` deste navegador | Lembrar suas escolhas |
 
 ## O que a OKENA **não** faz

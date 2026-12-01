@@ -44,7 +44,7 @@ A imagem fica pronta para o Instagram, o WhatsApp ou a galeria, com:
 - **10 fontes** para o comentário e o MOOD (Padrão, Elegante, Clássica, Máquina, Mono, Caneta, Pacifico, Pôster, Marcador e Retrô);
 - o seu **MOOD** (como você está se sentindo, até 40 caracteres) embaixo, **à esquerda, centralizado ou à direita**;
 - **data e/ou hora** no estilo do carimbo das câmeras de filme (display de LED laranja);
-- o ícone da OKENA como marca d'água translúcida.
+- o ícone da OKENA, ou o **seu logo personalizado** (com liga/desliga), como marca d'água translúcida.
 
 Na câmera você também pode **escolher as lentes**: qual câmera faz a vista (principal, ultra-angular,
 teleobjetiva, externa…) e qual faz a selfie.

@@ -1,6 +1,6 @@
 # Documentação técnica — OKENA
 
-Versão 1.7.0 · Single-Page Application em um único `index.html`, sem build e sem dependências além do Tailwind via CDN.
+Versão 1.8.0 · Single-Page Application em um único `index.html`, sem build e sem dependências além do Tailwind via CDN.
 
 ---
 
@@ -56,6 +56,7 @@ Um único objeto `state` no escopo do módulo (IIFE):
 | Chave | Conteúdo |
 |---|---|
 | `okena:perfil` | `{"name": "...", "handle": "...", "photo": "data:image/jpeg;base64,...", "location": "Belém, PA"}` |
+| `okena:logo` | `{"data": "data:image/png;base64,...", "on": true}` (logo personalizado, maior lado 480 px) |
 | `okena:prefs` | `{"date": true, "time": true, "align": "justify", "font": "padrao", "format": "story", "mode": "photo", "camBack": "", "camFront": "", "color": "branco", "moodAlign": "left"}` |
 
 Leituras e gravações ficam em `try/catch`. Se o armazenamento falhar (modo privado, cota), o app segue com os
@@ -209,16 +210,16 @@ Como a geração leva o tempo do vídeo, o navegador perde a "ativação do usu�
 Por isso o resultado aparece numa janela (**Vídeo pronto!**) com novos botões Compartilhar/Salvar. Nome:
 `okena-{story|feed}-{handle}-{AAAAMMDD}-{HHMM}.mp4`.
 
-## 4.2 Permissão da câmera (uma vez só)
+## 4.2 Permissão da câmera
 
-- Ao trocar de câmera, `openCamera()` abre a nova **antes** de parar a anterior. Com uma captura ativa, o Safari
-  do iPhone não repete o pedido de permissão. Se o aparelho não abre duas câmeras ao mesmo tempo
-  (`NotReadableError`/`AbortError`), a anterior é liberada e a abertura é repetida.
-- `okena:camera-ok` (localStorage) registra que a permissão já foi dada. Se não existir (primeiro uso ou dados
-  limpos), a tela de carregamento explica que o pedido aparece só desta vez.
-- No primeiro uso no iPhone, uma dica única (`okena:camera-dica`) ensina a marcar **Permitir** em Ajustes do Site.
-- A permissão em si é guardada pelo navegador para o site e só volta a ser pedida se os dados do navegador
-  forem limpos ou a permissão for revogada.
+A permissão entre aberturas é do sistema, não do site. O Chrome a guarda. No iOS, o app na tela de início a perde ao
+fechar ([WebKit 280394](https://bugs.webkit.org/show_bug.cgi?id=280394), status NEW) e não há API para contornar;
+só um app nativo resolve. A OKENA limita os pedidos ao mínimo:
+
+- a câmera nova abre antes de parar a anterior (se o aparelho recusar, libera e repete);
+- `camPending`: sair e voltar com o aviso aberto não gera outro pedido;
+- a página nunca recarrega sozinha (recarregar apaga a permissão da sessão);
+- `micDenied`: microfone negado não é pedido de novo na sessão.
 
 ## 4.2.1 Escolha de câmeras
 
@@ -234,8 +235,8 @@ na etapa 2.
   offline. Tailwind e Google Fonts continuam cache-first.
 - O service worker é registrado com `updateViaCache: 'none'` e `reg.update()` roda a cada `pageshow` e retorno
   ao app (`visibilitychange`).
-- `skipWaiting()` + `clients.claim()`: a versão nova assume na hora; no evento `controllerchange` a página
-  recarrega se o usuário estiver no início, no cadastro ou numa tela de erro (nunca no meio de captura/edição).
+- `skipWaiting()` + `clients.claim()`: o service worker novo assume na hora, sem recarregar a página; a versão nova
+  aparece na próxima abertura.
 
 Resultado: **fechar e abrir o app** já traz a versão publicada.
 

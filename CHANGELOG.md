@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.8.0] — 2026-12-01
+
+- **Logo personalizado** com liga/desliga nas Configurações: fotos, vídeos e cabeçalhos do app.
+- Câmera: sem pedidos duplicados ao sair e voltar com o aviso aberto; o app não recarrega mais sozinho (isso fazia
+  o navegador esquecer a permissão); microfone negado não é pedido de novo na mesma sessão.
+- Correção de informação: a 1.5.0 dizia que a permissão era pedida “uma vez só”. No iPhone, o app instalado a perde
+  ao fechar, por limitação do iOS (WebKit 280394).
+
 ## [1.7.0] — 2026-11-24
 
 - Depois do primeiro uso, o app **abre direto na câmera** (o ✕ leva à tela inicial) e reabre na câmera ao voltar de segundo plano.
